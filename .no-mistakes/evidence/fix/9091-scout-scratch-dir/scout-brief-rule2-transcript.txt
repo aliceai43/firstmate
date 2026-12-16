@@ -1,29 +1,44 @@
-== fm-brief.sh scout-alpha sample --scout (lab FM_HOME) ==
-scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/scout-alpha/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+## Scenario 1+2: scaffold two scout briefs (scout-alpha, scout-beta) in disposable FM_HOME
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/data/scout-alpha/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
 exit=0
-== fm-brief.sh scout-beta sample --scout ==
-scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/scout-beta/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
-exit=0
-== fm-brief.sh ship-gamma sample --mode local-only ==
-scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/ship-gamma/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/data/scout-beta/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
 exit=0
 
-== scout-alpha brief: Rules item 2 ==
-23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
--- occurrences of /tmp/fm- in scout-alpha brief:
-   1 /tmp/fm-scout-alpha/
+### scout-alpha Rules section (emitted brief):
+# Rules
+1. Never push to any remote and never open a PR.
+2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+3. Use gh-axi for GitHub operations and chrome-devtools-axi for browser operations.
+4. Report status by appending one line:
+   `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/state/scout-alpha.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/state/scout-alpha.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/config/watch-fast-wake' ]; }; } && '{run-worktree}/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/config' >/dev/null 2>&1 || true; }`
+   States: working, needs-decision, blocked, paused, done, failed.
+   Substitute `<epoch>` with the current Unix time in seconds - run `date +%s` and write the number it printed; a stamp that is not plain digits records no time at all.
+   Each append wakes firstmate, so report sparingly: only phase changes a supervisor
+   would act on and the needs-decision/blocked/paused/done/failed states. No step-by-step
+   FYI progress lines; firstmate reads your pane for that.
+   Whenever you mention a PR anywhere - a status line, your terminal, a summary - write its full
+   https:// URL exactly as the forge printed it, never a bare number such as "PR 108"; firstmate
+   copies that URL from your line rather than assembling one.
+   Use `paused: {why}` - distinct from `blocked:` - when deliberately waiting for work or an external condition expected to clear on its own.
+   Before ending your turn with your own background shell or monitor still running, or before waiting on your own pipeline run, a long foreground command, or your own validation round, append `paused [wait=job] [at=<epoch>]: {job and completion condition}` to the status file.
+   Name what you are waiting for and what will let you resume; do not repeat the declaration on every poll.
+   Do not declare active implementation or reasoning as a wait.
+   Firstmate may still raise one first-sight alert; the declared wait then uses the existing long recheck cadence instead of repeated possible-wedge alarms.
+   When you know when the wait clears, include `until <YYYY-MM-DDTHH:MMZ>` (UTC) for a recheck at that time; for your own background job or command with a timeout, that time is its start plus its timeout, rounded up to the minute.
+   Follow the resolution rule below when the wait clears, then resume the task.
+   Use `blocked:` when you are stuck and need help.
 
-== scout-beta brief: Rules item 2 ==
+
+### Rule 2 of scout-beta:
 23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-beta/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
--- occurrences of /tmp/fm- in scout-beta brief:
-   1 /tmp/fm-scout-beta/
 
-== ship-gamma brief: Rules item 2 ==
-26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/ship-gamma/` or a temporary directory.
--- occurrences of /tmp/fm- in ship-gamma brief:
+### Adversarial: does scout-alpha brief mention scout-beta root or generic temp-dir wording?
+0
+0
+### all /tmp/fm- mentions in scout-alpha brief:
+23:/tmp/fm-scout-alpha/
 
-== cross-task leak check ==
-0
-0
-== 'temporary directory' widening check in scout briefs ==
-0
+## Scenario 3: ship brief unchanged (still uses ship scratch rule)
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/data/ship-gamma/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.9bxNM4/data/ship-gamma/` or a temporary directory.

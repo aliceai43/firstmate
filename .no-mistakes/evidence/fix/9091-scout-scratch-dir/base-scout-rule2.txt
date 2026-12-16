@@ -1,0 +1,3 @@
+## Base (4b30dc9b) scout Rule 2 — before fix
+23:2. Stay inside this worktree; outside it, write only the report and status file below, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+mentions /tmp/fm-scout-alpha/: 0
