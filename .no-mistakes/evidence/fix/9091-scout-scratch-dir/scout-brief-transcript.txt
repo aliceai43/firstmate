@@ -1,0 +1,63 @@
+== target (3b4e7017): fm-brief.sh scout-alpha demo --scout
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/data/scout-alpha/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+beta exit=0
+-- alpha Rule 2:
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+-- beta Rule 2:
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-beta/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+-- mentions of other task root in alpha brief (expect none):
+0
+-- broad temp wording in alpha brief (expect none):
+0
+-- ship brief Rule 2 (should be unchanged vs base):
+exit=0
+26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/data/ship-gamma/` or a temporary directory.
+== base (5353b208) scout Rule 2 for comparison:
+23:2. Stay inside this worktree; outside it, write only the report and status file below, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+-- base ship Rule 2:
+26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/data/ship-gamma/` or a temporary directory.
+-- ship brief diff base vs target:
+26c26
+< 2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/data/ship-gamma/` or a temporary directory.
+---
+> 2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/data/ship-gamma/` or a temporary directory.
+31c31
+<    `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config/fleet-ledger' ] || '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config/watch-fast-wake' ]; }; } && '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config' >/dev/null 2>&1 || true; }`
+---
+>    `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/watch-fast-wake' ]; }; } && '{run-worktree}/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' >/dev/null 2>&1 || true; }`
+85,86c85,86
+< Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.inbox'.
+< When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/ship-gamma.inbox'/handled/`.
+---
+> Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.inbox'.
+> When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/ship-gamma.inbox'/handled/`.
+92c92
+< A correction edits only the wrong text: do not run `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-ensure-agents-md.sh`, create either file, or add sections, headings, or pointers alongside it.
+---
+> A correction edits only the wrong text: do not run `{run-worktree}/bin/fm-ensure-agents-md.sh`, create either file, or add sections, headings, or pointers alongside it.
+-- scout brief diff base vs target:
+23c23
+< 2. Stay inside this worktree; outside it, write only the report and status file below, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+---
+> 2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+26c26
+<    `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config/fleet-ledger' ] || '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config/watch-fast-wake' ]; }; } && '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/config' >/dev/null 2>&1 || true; }`
+---
+>    `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/watch-fast-wake' ]; }; } && '{run-worktree}/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' >/dev/null 2>&1 || true; }`
+76,77c76,77
+< Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.inbox'.
+< When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/state/scout-alpha.inbox'/handled/`.
+---
+> Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'.
+> When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'/handled/`.
+82c82
+< Write your findings to `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome/data/scout-alpha/report.md`.
+---
+> Write your findings to `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/data/scout-alpha/report.md`.
+85,86c85,86
+< Before reporting done, read and follow `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/.agents/skills/captain-hold-lifecycle/SKILL.md` and pass its shared completion gate for the report and any visual review.
+< Only when the reviewed inventory is empty, run `FM_HOME='/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/bhome' bash '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T/fm-brief-lab.0UBSw9/base/bin/fm-captain-hold.sh' complete 'scout-alpha' --none`.
+---
+> Before reporting done, read and follow `{run-worktree}/.agents/skills/captain-hold-lifecycle/SKILL.md` and pass its shared completion gate for the report and any visual review.
+> Only when the reviewed inventory is empty, run `FM_HOME='/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home' bash '{run-worktree}/bin/fm-captain-hold.sh' complete 'scout-alpha' --none`.

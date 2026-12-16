@@ -13,7 +13,7 @@ If the task will start, stop, delete, restart, profile, or otherwise drive Herdr
 Do not add Herdr lifecycle commands to this unguarded brief by hand.
 
 # Setup
-You are in a disposable git worktree of sample, at a detached HEAD on a clean default branch.
+You are in a disposable git worktree of demo, at a detached HEAD on a clean default branch.
 This is a SCOUT task: the deliverable is a written report, not a PR.
 The worktree is your laboratory - install, run, edit, and make scratch commits freely; all of it is discarded at teardown.
 The report is the only thing that survives, so anything worth keeping must be in it.
@@ -23,7 +23,7 @@ The report is the only thing that survives, so anything worth keeping must be in
 2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
 3. Use gh-axi for GitHub operations and chrome-devtools-axi for browser operations.
 4. Report status by appending one line:
-   `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/config/watch-fast-wake' ]; }; } && '{run-worktree}/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/config' >/dev/null 2>&1 || true; }`
+   `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.status' && { [ ! -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.status' >/dev/null 2>&1 || true; } && { { [ "${FM_WATCH_FAST_WAKE:-}" = 1 ] || { [ -z "${FM_WATCH_FAST_WAKE:-}" ] && [ -e '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config/watch-fast-wake' ]; }; } && '{run-worktree}/bin/fm-watch-doorbell.sh' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state' '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/config' >/dev/null 2>&1 || true; }`
    States: working, needs-decision, blocked, paused, done, failed.
    Substitute `<epoch>` with the current Unix time in seconds - run `date +%s` and write the number it printed; a stamp that is not plain digits records no time at all.
    Each append wakes firstmate, so report sparingly: only phase changes a supervisor
@@ -73,17 +73,17 @@ The report is the only thing that survives, so anything worth keeping must be in
    Pass this rule to every sub-agent you launch.
 
 # Firstmate instruction inbox
-Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.inbox'.
-When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/state/scout-alpha.inbox'/handled/`.
+Firstmate steers you through durable message files in '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'.
+When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'/NNN.msg '/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/state/scout-alpha.inbox'/handled/`.
 Prefer the format-aware `fm_task_inbox_body` reader from `bin/fm-task-inbox-lib.sh` when it is available. If you read manually, a header line `body-terminator=1` means the writer added exactly one synthetic final newline to terminate the record file; that marked newline is not part of the logical message body, so remove only it and preserve any intentional trailing newlines. Legacy records without that marker may end without a newline; read them through the file end.
 The move IS the acknowledgement: without it firstmate rings again and eventually treats you as stuck. An empty or absent inbox needs no action.
 
 # Definition of done
-Write your findings to `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/scout-alpha/report.md`.
+Write your findings to `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home/data/scout-alpha/report.md`.
 The report must stand alone: what you did, what you found, the evidence (commands run, output, file:line references), and what you recommend.
 Lavish is unavailable (lavish-axi is missing or below its supported version floor), so deliver your findings as a text report without Lavish, even for a visual deliverable.
 Before reporting done, read and follow `{run-worktree}/.agents/skills/captain-hold-lifecycle/SKILL.md` and pass its shared completion gate for the report and any visual review.
-Only when the reviewed inventory is empty, run `FM_HOME='/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW' bash '{run-worktree}/bin/fm-captain-hold.sh' complete 'scout-alpha' --none`.
+Only when the reviewed inventory is empty, run `FM_HOME='/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-brief-lab.0UBSw9/home' bash '{run-worktree}/bin/fm-captain-hold.sh' complete 'scout-alpha' --none`.
 This exception permits only that command, not direct metadata edits, another task, or any backlog write.
 If any captain call remains, ask firstmate to register the inventory and attest completion before you report done.
 If the command refuses, report the refusal to firstmate and stop rather than bypassing the completion gate.
