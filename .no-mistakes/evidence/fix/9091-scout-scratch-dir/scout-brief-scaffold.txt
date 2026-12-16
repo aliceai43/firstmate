@@ -1,0 +1,18 @@
+## Scaffold scout brief (target commit 3b4e7017)
+$ FM_HOME=$LAB bin/fm-brief.sh scout-9091 sample --scout
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.tfNI75/data/scout-9091/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+$ FM_HOME=$LAB bin/fm-brief.sh other-task sample --scout
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.tfNI75/data/other-task/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+## Rule 2 in data/scout-9091/brief.md
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-9091/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+## Rule 2 in data/other-task/brief.md
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-other-task/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+## Any /tmp/ mention of other-task in scout-9091 brief:
+0
+## Ship brief (regression check)
+exit=0
+26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.tfNI75/data/ship-1/` or a temporary directory.
+## Baseline (5353b208) scout Rule 2
+23:2. Stay inside this worktree; outside it, write only the report and status file below, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
