@@ -1,0 +1,29 @@
+== fm-brief.sh scout-alpha sample --scout (lab FM_HOME) ==
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/scout-alpha/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+== fm-brief.sh scout-beta sample --scout ==
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/scout-beta/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+== fm-brief.sh ship-gamma sample --mode local-only ==
+scaffolded: /var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/ship-gamma/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+== scout-alpha brief: Rules item 2 ==
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-alpha/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+-- occurrences of /tmp/fm- in scout-alpha brief:
+   1 /tmp/fm-scout-alpha/
+
+== scout-beta brief: Rules item 2 ==
+23:2. Stay inside this worktree; outside it, write only the report and status file below and scratch output under this task's own private temp root `/tmp/fm-scout-beta/`, except for the task's empty-inventory attestation through `fm-captain-hold.sh complete --none`, exactly as specified under Definition of done.
+-- occurrences of /tmp/fm- in scout-beta brief:
+   1 /tmp/fm-scout-beta/
+
+== ship-gamma brief: Rules item 2 ==
+26:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/6v/jt5wrxv90c9ft8844x51v_1c0000gn/T//fm-lab.av75dW/data/ship-gamma/` or a temporary directory.
+-- occurrences of /tmp/fm- in ship-gamma brief:
+
+== cross-task leak check ==
+0
+0
+== 'temporary directory' widening check in scout briefs ==
+0
